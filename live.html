@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>D3.js v7 network from a Neo4j graph</title>
+    <link rel="stylesheet" href="css/graph.css">
+</head>
+<body>
+<div id="status">Loading graph from Neo4j…</div>
+<svg></svg>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/neo4j-driver@6.3.2/lib/browser/neo4j-web.min.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/neo4jQuery.js"></script>
+<script>
+    const statusEl = document.getElementById("status");
+    getGraph()
+        .then(({ links, nodes }) => {
+            statusEl.textContent = `${nodes.length} nodes, ${links.length} relationships`;
+            setup(links, nodes);
+        })
+        .catch(error => {
+            statusEl.textContent = "Could not load graph: " + error.message;
+            statusEl.classList.add("error");
+            console.error(error);
+        });
+</script>
+</body>
+</html>
